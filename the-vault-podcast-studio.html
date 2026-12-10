@@ -317,13 +317,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","additionalType":"https://www.wikidata.org/wiki/Q1378974","@id":"https://den1880.co/#business","name":"Den 1880","description":"Premium coworking space, private gym, recovery suite, podcast studio and event venue under one heritage roof in Uptown Waterloo.","url":"https://den1880.co/","logo":"https://den1880.co/assets/den1880-logo-black.svg","image":"https://den1880.co/assets/photos/hero-poster.jpg","telephone":"+1-519-783-1505","email":"hello@den1880.co","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"14 Erb St. West","addressLocality":"Waterloo","addressRegion":"ON","postalCode":"N2L 1S7","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":"43.4655231","longitude":"-80.5232601"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/den1880.co/","https://ca.linkedin.com/company/den-1880"]}
 </script>
-<!-- Den 1880 — capture the Google click id for the /go/ booking handoff (netlify/edge-functions/go.js).
-     Booking CTAs leave for Optix, a domain we can't tag, so the click id is stashed here on landing
-     and read back at handoff. 90 days = Google's offline-conversion import limit.
-     TODO: move this into GTM (All Pages) so multi-page journeys keep their gclid too. -->
-<script>
-(function(){try{var p=new URLSearchParams(location.search);["gclid","gbraid","wbraid"].forEach(function(k){var v=p.get(k);if(v){document.cookie="_den_"+k+"="+encodeURIComponent(v)+"; path=/; max-age=7776000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");}});}catch(e){}})();
-</script>
   <link rel="stylesheet" href="/assets/den-stamps.css">
 <script>document.documentElement.classList.add('nav-preload');</script>
 <style id="nav3-css">
@@ -380,6 +373,7 @@ html:not(.nav-preload) body{transition:margin-top .3s ease}
   .hamburger{width:44px;height:44px}
 }
 </style>
+<script src="/assets/js/den-click-id.js"></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->

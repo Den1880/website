@@ -4,9 +4,10 @@
 //   netlify/edge-functions/go.js        (the /go/* redirect that logs the click)
 //   netlify/functions/optix-feed-clicks.mjs (the feed that joins bookings back to clicks)
 //
-// Keep this map in sync with the booking CTAs on meeting-rooms.html and
-// the-vault-podcast-studio.html. If a slug here has no matching CTA (or vice versa)
-// the click is simply never logged/joined — it fails quiet, not loud.
+// Keep this map in sync with the booking CTAs on meeting-rooms.html,
+// the-vault-podcast-studio.html, memberships.html, and private-offices.html.
+// If a slug here has no matching CTA (or vice versa) the click is simply never
+// logged/joined — it fails quiet, not loud.
 //
 // TITLES ARE NOT GUESSES. Each `title` below is the exact resource name Optix returns
 // (verified against ?debug=1 resourceTitlesSeen on 2026-07-16). Do not "clean them up":
@@ -145,6 +146,65 @@ export const DEST = {
     resourceId: "619271",
     title: "The Cellar",
     conversionName: CONV_MEETING,
+  },
+
+  // --- Membership signup deep links (memberships.html) ---
+  // Not room bookings. resourceId stays null, same as day-pass: /go/ logs the
+  // click, and the feed does not join these to a room booking. Each url is the
+  // Optix address that CTA used before it was pointed at /go/.
+  cadence: {
+    url: `${OPTIX_BASE}/signup/?location=27903&plans=58570`,
+    resourceId: null,
+    title: "Cadence",
+    conversionName: null,
+  },
+  club: {
+    url: `${OPTIX_BASE}/signup/?location=27903&plans=58571%2C58597%2C58652`,
+    resourceId: null,
+    title: "Club",
+    conversionName: null,
+  },
+  resident: {
+    url: `${OPTIX_BASE}/signup/?location=27903&plans=58572%2C58598%2C58653`,
+    resourceId: null,
+    title: "Resident",
+    conversionName: null,
+  },
+  "day-pass-monthly": {
+    url: `${OPTIX_BASE}/signup/?location=27903&plans=58651`,
+    resourceId: null,
+    title: "4-Pack Monthly",
+    conversionName: null,
+  },
+  "day-pass-4pack": {
+    // Optix product 53350, noted beside the single day pass above.
+    url: `${OPTIX_BASE}/signup/?location=27903&products=53350`,
+    resourceId: null,
+    title: "4 Pack of Day Passes",
+    conversionName: null,
+  },
+  wellness: {
+    url: `${OPTIX_BASE}/signup/?location=27903&plans=58597%2C58598`,
+    resourceId: null,
+    title: "Premium Wellness",
+    conversionName: null,
+  },
+  signup: {
+    url: `${OPTIX_BASE}/signup/`,
+    resourceId: null,
+    title: "Signup",
+    conversionName: null,
+  },
+
+  // Inquiry popup fallback (private-offices.html "Talk to Us", and the
+  // memberships.html enterprise / teams inquiries). The Optix widget ignores
+  // href and opens its own popup; this slug is where the link goes when that
+  // popup does not run (no-JS, or open-in-new-tab).
+  inquiry: {
+    url: `${OPTIX_BASE}/inquiry/`,
+    resourceId: null,
+    title: "Inquiry",
+    conversionName: null,
   },
 
   // --- Generic booking entry point (no specific room) ---
