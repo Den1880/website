@@ -22,6 +22,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   Contact Form, Meta - Contact (Event Inquiry), TikTok - Contact (Event Inquiry),
   and UET - Contact Form.
 
+  den-inquiry-beacon.js also posts the ad click id (gclid / gbraid / wbraid) to
+  /inquiry-click so it can be joined to the HoneyBook lead later. That beacon
+  is silent: if it fails, this page still renders.
+
   Retiring this page as "orphaned" silently kills event-inquiry conversion
   tracking across GA4, Google Ads, Meta, TikTok and Microsoft Ads. That happened
   once already in Sept 2026; this comment exists so it does not happen twice.
@@ -256,5 +260,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <script src="/assets/stamps-config/event-inquiry-success.js"></script>
   <script src="/assets/den-stamps.js" defer></script>
   <script src="/assets/js/cms-loader.js"></script>
+  <script src="/assets/js/den-inquiry-beacon.js"></script>
 </body>
 </html>
