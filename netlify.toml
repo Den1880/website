@@ -1,6 +1,7 @@
 # Den 1880 — static site. No build step; Netlify serves the repo root as-is.
-# This file only adds the Google Reviews feature (scheduled fetch + edge render)
-# and the Optix -> Google Ads conversions feed function.
+# This file only adds the Google Reviews feature (scheduled fetch + edge render),
+# the Optix -> Google Ads conversions feed function, and the HoneyBook
+# event-inquiry click log (/inquiry-click writes, /inquiry-feed-clicks reads).
 [build]
   publish = "."
 
