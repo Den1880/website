@@ -2,10 +2,12 @@
 // conversion parser. Companion to /inquiry-click, the same split as
 // /go/* (write) and /optix-feed-clicks (read).
 //
-// Auth: FEED_USER / FEED_PASS, the Basic Auth pair /optix-feed-clicks already
-// uses. No new environment variables. Bad or missing credentials return 403
-// (not 401) so browsers do not pop a credential dialog. The parser sends the
-// Basic header itself.
+// Auth: INQUIRY_FEED_USER / INQUIRY_FEED_PASS when both are non-empty.
+// Otherwise FEED_USER / FEED_PASS, the Basic Auth pair /optix-feed-clicks
+// already uses, so existing deploys keep working until the inquiry pair is
+// set in Netlify. Bad or missing credentials return 403 (not 401) so
+// browsers do not pop a credential dialog. The parser sends the Basic
+// header itself.
 //
 // A store failure is 502 with ok:false. An empty log is 200 with ok:true and
 // clicks:[]. Those are different: an empty list means "no click id in the
@@ -13,8 +15,9 @@
 //
 // Records older than 90 days are deleted on read, same housekeeping as
 // /optix-feed-clicks. The response includes gclid, gbraid and wbraid because
-// the parser has to join them. The endpoint is useless without the ids, and
-// it is behind the same password as the Optix feed.
+// the parser has to join them. The endpoint is useless without the ids.
+// It stays behind Basic Auth: the inquiry pair when that pair is configured,
+// otherwise the Optix feed password.
 
 import { getStore } from "@netlify/blobs";
 import {
@@ -31,6 +34,30 @@ const JSON_HEADERS = {
 
 function json(status, body) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
+}
+
+function envPresent(value) {
+  return typeof value === "string" && value.length > 0;
+}
+
+// The inquiry pair wins only when both values are set. One of the two, or
+// empty strings, falls through to FEED_USER / FEED_PASS.
+function inquiryFeedAuth() {
+  const inquiryUser = process.env.INQUIRY_FEED_USER;
+  const inquiryPass = process.env.INQUIRY_FEED_PASS;
+  const feedUser = process.env.FEED_USER;
+  const feedPass = process.env.FEED_PASS;
+  const inquiryReady = envPresent(inquiryUser) && envPresent(inquiryPass);
+  return {
+    user: inquiryReady ? inquiryUser : feedUser,
+    pass: inquiryReady ? inquiryPass : feedPass,
+    envConfigured: {
+      INQUIRY_FEED_USER: envPresent(inquiryUser),
+      INQUIRY_FEED_PASS: envPresent(inquiryPass),
+      FEED_USER: envPresent(feedUser),
+      FEED_PASS: envPresent(feedPass),
+    },
+  };
 }
 
 export async function loadInquiryClicks(store, nowSec) {
@@ -67,14 +94,13 @@ export async function loadInquiryClicks(store, nowSec) {
 }
 
 export default async (req) => {
-  const user = process.env.FEED_USER;
-  const pass = process.env.FEED_PASS;
+  const { user, pass, envConfigured } = inquiryFeedAuth();
   const auth = req.headers.get("authorization") || "";
   if (!basicAuthOk(auth, user, pass)) {
     return json(403, {
       ok: false,
       reason: "auth-failed",
-      envConfigured: { FEED_USER: !!user, FEED_PASS: !!pass },
+      envConfigured,
     });
   }
 
