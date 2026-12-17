@@ -152,6 +152,9 @@ export const DEST = {
   // Not room bookings. resourceId stays null, same as day-pass: /go/ logs the
   // click, and the feed does not join these to a room booking. Each url is the
   // Optix address that CTA used before it was pointed at /go/.
+  // Any slug whose url is an Optix /signup page must also be listed in
+  // assets/js/den-signup-event.js. That script fires the GA4 signup event.
+  // test/den-signup-event.test.mjs fails when the two lists diverge.
   cadence: {
     url: `${OPTIX_BASE}/signup/?location=27903&plans=58570`,
     resourceId: null,
