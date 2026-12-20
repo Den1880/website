@@ -227,9 +227,9 @@ footer a{color:var(--plum)}
 /* ===== SECTION GROUNDS =====
    The gallery sits between the intro band and the hub, so the page's grounds
    were re-alternated to keep adjacent sections from sharing one:
-     hero photo -> band + gallery (cream, read as one block: the paragraph is
-     the gallery's lead-in) -> hub (white) -> reviews (cream) -> inquiry
-     (white) -> footer (dark).
+     hero photo (with the live inquiry form) -> band + gallery (cream, read as
+     one block: the paragraph is the gallery's lead-in) -> hub (white) ->
+     reviews (cream) -> inquiry return CTA (white) -> footer (dark).
    Only the last two are overrides; both are page-scoped. */
 .testi{background:var(--paper) !important}
 .testi-card{background:var(--card)}
@@ -304,6 +304,103 @@ footer a{color:var(--plum)}
 .lb-close:focus-visible,.lb-prev:focus-visible,.lb-next:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .lb-counter{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);color:#EFD3AE;font-family:'Oswald',Impact,sans-serif;font-size:12px;letter-spacing:.14em;z-index:201}
 @media(max-width:600px){.lb-prev{left:8px}.lb-next{right:8px}}
+
+/* ===== HERO INQUIRY
+   Paid visitors used to jump past the gallery, rooms and reviews to reach
+   HoneyBook. The live embed now sits in the first screen beside the headline
+   and one plain inclusions line. HoneyBook's placement script mounts only
+   the first `.hb-p-...` wrapper, so this page keeps exactly one embed.
+   Lower CTAs still use href="#inquiry". */
+.page-hero{
+  min-height:0;
+  align-items:stretch;
+  overflow:visible !important;
+  padding:88px 24px 40px !important;
+}
+.page-hero .container{max-width:1180px;width:100%}
+.hero-split{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(340px,460px);
+  column-gap:40px;
+  align-items:start;
+}
+.hero-left{
+  position:sticky;
+  top:80px;
+  text-align:left;
+  padding-bottom:12px;
+}
+.hero-copy{text-align:left}
+.hero-inquiry{position:relative;z-index:3}
+.page-hero .hero-copy h1{margin:0 0 16px;max-width:12ch;text-align:left}
+.page-hero .hero-copy .eyebrow{margin-bottom:14px}
+.page-hero .hero-copy p.lede{max-width:38ch;margin:0;text-align:left}
+.page-hero .hero-proof{
+  margin:22px 0 0;
+  max-width:34ch;
+  text-align:left;
+  padding:0;
+}
+.hero-inquiry-card{
+  background:var(--card);
+  color:var(--ink);
+  border-top:3px solid var(--mustard);
+  padding:20px 18px 14px;
+  box-shadow:0 18px 40px rgba(6,34,65,.28);
+}
+.page-hero .hero-inquiry-card,
+.page-hero .hero-inquiry-card p,
+.page-hero .hero-inquiry-card span{
+  color:var(--ink) !important;
+  text-shadow:none;
+}
+.hero-inquiry-kicker{
+  display:block;
+  font-family:'Oswald',Impact,sans-serif;
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--lime-deep) !important;
+  font-weight:500;
+  margin-bottom:8px;
+}
+.hero-inquiry-lead{
+  font-size:15px;
+  line-height:1.5;
+  color:var(--ink-2) !important;
+  margin:0 0 10px;
+}
+.hero-inquiry-note{
+  font-size:13px;
+  color:var(--muted) !important;
+  margin:10px 0 0;
+}
+.hero-inquiry .hb-embed-wrap{min-height:420px}
+.hero-inquiry .hb-embed-wrap iframe{
+  margin:0 !important;
+  width:100% !important;
+  border-radius:0 !important;
+}
+#inquiry{scroll-margin-top:88px}
+.inquiry-return .inquiry-inner{align-items:center}
+.inquiry-return-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+@media(max-width:900px){
+  .page-hero{padding:78px 16px 28px !important;background-position:32% center !important}
+  .hero-split{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .hero-left{display:contents;position:static}
+  .hero-copy{order:1}
+  .hero-inquiry{order:2}
+  .page-hero .hero-proof{order:3;max-width:none;margin-top:4px}
+  .page-hero .hero-copy h1{max-width:14ch}
+  .page-hero .hero-copy p.lede{max-width:none;font-size:16px}
+  .hero-inquiry-card{padding:16px 12px 12px}
+  .hero-inquiry .hb-embed-wrap{min-height:360px}
+  .inquiry-return-cta{align-items:stretch}
+}
 </style>
   <link rel="icon" href="assets/favicon.png" type="image/png">
 <!-- The hero photo is a CSS background, so the preload scanner never finds it on
@@ -471,15 +568,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="#inquiry" class="mobile-cta">Inquire Now</a>
 </div>
 
-<section class="page-hero" data-cms-bg="hero_photo">
+<section class="page-hero" id="inquiry" data-cms-bg="hero_photo">
 <div class="container">
+<div class="hero-split">
+<div class="hero-left">
+<div class="hero-copy">
 <span class="eyebrow" data-cms="hero_eyebrow">Private Events &middot; Uptown Waterloo</span>
 <h1 data-cms-md="hero_headline">A <span class="purple">Space</span> For Your <span class="purple">Priceless</span> Moments</h1>
-<p class="lede" data-cms="hero_subhead">An 1880 heritage building in Uptown Waterloo. Seats 100 in the Theatre, 140 for cocktails in the Lobby Bar &mdash; with bar, catering, AV and staff in one booking.</p>
-<div class="hero-cta">
-<a href="#inquiry" class="btn btn-primary">Inquire About Your Event</a>
+<p class="lede" data-cms="hero_subhead">Seats 100 in the Theatre, 140 for cocktails &mdash; bar, catering, AV and staff in one booking.</p>
 </div>
 <div class="hero-proof"><div class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote data-cms="hero_proof_quote">&ldquo;The space is so intentionally curated and perfect for all sorts of events.&rdquo;</blockquote><div class="who"><b data-cms="hero_proof_name">House Rules</b> &middot; Google review<span class="tag" data-cms="hero_proof_tag">Private social event</span></div></div>
+</div>
+<div class="hero-inquiry">
+<div class="hero-inquiry-card">
+<span class="hero-inquiry-kicker" data-cms="inquiry_eyebrow">Get in Touch</span>
+<p class="hero-inquiry-lead" data-cms="inquiry_subhead">Tell us what you're thinking and our events team will be in touch within one business day.</p>
+  <div class="hb-embed-wrap">
+    <div class="hb-p-672a801c7adef60019dbea18-3"></div>
+    <img alt="" height="1" width="1" style="display:none" src="https://www.honeybook.com/p.png?pid=672a801c7adef60019dbea18">
+    <script>
+      try { window.denRestoreHoneyBookGclid && window.denRestoreHoneyBookGclid(); } catch (e) {}
+      (function(h,b,s,n,i,p,e,t) {
+        h._HB_ = h._HB_ || {};h._HB_.pid = i;
+        t=b.createElement(s);t.type="text/javascript";t.async=!0;t.src=n;
+        e=b.getElementsByTagName(s)[0];e.parentNode.insertBefore(t,e);
+      })(window,document,"script","https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js","672a801c7adef60019dbea18");
+    </script>
+  </div>
+<p class="hero-inquiry-note" data-cms="inquiry_note">No commitment required, just a conversation.</p>
+</div>
+</div>
+</div>
 </div>
 </section>
 
@@ -640,27 +759,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </section>
 
-<section class="inquiry" id="inquiry">
+<section class="inquiry inquiry-return">
 <div class="container">
 <div class="inquiry-inner">
   <div class="inquiry-text">
-    <span style="display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:14px" data-cms="inquiry_eyebrow">Get in Touch</span>
+    <span style="display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:14px">Get in Touch</span>
     <h2>Let's plan your <em>next event.</em></h2>
-    <p data-cms="inquiry_subhead">Tell us what you're thinking and our events team will be in touch within one business day.</p>
-    <p style="color:var(--muted);font-size:14px;margin-top:12px" data-cms="inquiry_note">No commitment required, just a conversation.</p>
+    <p>The inquiry form is at the top of this page. Send a date and a guest count and the events team will be in touch within one business day.</p>
     <p style="margin-top:20px;font-size:14px">Questions? <a href="mailto:hello@den1880.co" style="color:var(--plum);text-decoration:underline;text-underline-offset:3px">hello@den1880.co</a></p>
   </div>
-  <div class="hb-embed-wrap">
-    <div class="hb-p-672a801c7adef60019dbea18-3"></div>
-    <img alt="" height="1" width="1" style="display:none" src="https://www.honeybook.com/p.png?pid=672a801c7adef60019dbea18">
-    <script>
-      try { window.denRestoreHoneyBookGclid && window.denRestoreHoneyBookGclid(); } catch (e) {}
-      (function(h,b,s,n,i,p,e,t) {
-        h._HB_ = h._HB_ || {};h._HB_.pid = i;
-        t=b.createElement(s);t.type="text/javascript";t.async=!0;t.src=n;
-        e=b.getElementsByTagName(s)[0];e.parentNode.insertBefore(t,e);
-      })(window,document,"script","https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js","672a801c7adef60019dbea18");
-    </script>
+  <div class="inquiry-return-cta">
+    <a href="#inquiry" class="btn btn-lime">Inquire About Your Event</a>
   </div>
 </div>
 </div>
